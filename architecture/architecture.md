@@ -4,8 +4,22 @@
 <!-- Вставьте сюда ваш Mermaid-код (Flowchart или Sequence Diagram) -->
 ```mermaid
 flowchart TD
-    %% Пример (Удалите и нарисуйте свой):
-    Local[Локальный ноутбук] --> VPS[VPS Сервер]
+    %% Пример разграничения зон (Замените на свою архитектуру):
+    subgraph Local [Локальная Сеть / Ноутбук]
+        IDE[VS Code / Cursor]
+    end
+
+    subgraph VPS [Серверный контур]
+        Claw[OpenClaw Agent]
+        %% Добавьте сюда базы данных, MCP сервера, системы мониторинга...
+    end
+
+    subgraph Cloud [Сторонние API]
+        LLM[OpenAI / Anthropic]
+    end
+
+    IDE -->|JSON-RPC| Claw
+    Claw -->|Prompt| LLM
 ```
 
 ## 2. Сравнительная Оценка FinOps (TCO)
